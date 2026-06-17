@@ -1,0 +1,10 @@
+[2026-06-17 08:15:22] [INFO] [Auth] User jdoe successfully logged in from 192.168.1.105
+[2026-06-17 08:17:45] [INFO] [System] Service 'nginx' restarted successfully
+[2026-06-17 08:22:10] [INFO] [Auth] User admin successfully logged in from 10.0.0.5
+[2026-06-17 08:45:00] [INFO] [App] Database backup completed successfully
+[2026-06-17 09:12:33] [INFO] [Auth] User ssmith successfully logged in from 192.168.1.112
+[2026-06-17 09:30:15] [WARNING] [System] Disk space usage above 80% on /dev/sda1
+[2026-06-17 09:55:40] [INFO] [Auth] User jdoe successfully logged out
+[2026-06-17 10:05:22] [INFO] [Auth] User mjohnson successfully logged in from 192.168.1.120
+[2026-06-17 10:45:10] [INFO] [App] Scheduled task 'Cleanup' executed
+[2026-06-17 11:20:05] [INFO] [Auth] User admin successfully logged out

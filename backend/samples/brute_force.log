@@ -1,0 +1,15 @@
+[2026-06-17 02:15:01] [WARNING] [Auth] Failed login attempt for user root from 203.0.113.45
+[2026-06-17 02:15:05] [WARNING] [Auth] Failed login attempt for user admin from 203.0.113.45
+[2026-06-17 02:15:08] [WARNING] [Auth] Failed login attempt for user test from 203.0.113.45
+[2026-06-17 02:15:12] [WARNING] [Auth] Failed login attempt for user sysadmin from 203.0.113.45
+[2026-06-17 02:15:15] [WARNING] [Auth] Failed login attempt for user dbadmin from 203.0.113.45
+[2026-06-17 02:15:19] [WARNING] [Auth] Failed login attempt for user guest from 203.0.113.45
+[2026-06-17 02:15:22] [WARNING] [Auth] Failed login attempt for user webmaster from 203.0.113.45
+[2026-06-17 02:15:25] [WARNING] [Auth] Failed login attempt for user ubuntu from 203.0.113.45
+[2026-06-17 02:15:29] [WARNING] [Auth] Failed login attempt for user ec2-user from 203.0.113.45
+[2026-06-17 02:15:33] [WARNING] [Auth] Failed login attempt for user deploy from 203.0.113.45
+[2026-06-17 02:15:36] [WARNING] [Auth] Failed login attempt for user postgres from 203.0.113.45
+[2026-06-17 02:15:40] [WARNING] [Auth] Failed login attempt for user oracle from 203.0.113.45
+[2026-06-17 02:15:43] [WARNING] [Auth] Failed login attempt for user ftpuser from 203.0.113.45
+[2026-06-17 02:15:47] [WARNING] [Auth] Failed login attempt for user root from 203.0.113.45
+[2026-06-17 02:15:51] [ERROR] [Auth] Account lockout triggered for IP 203.0.113.45
