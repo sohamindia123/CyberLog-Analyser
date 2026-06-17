@@ -1,93 +1,118 @@
 import React from 'react';
 import type { ChartData } from '../types';
-import { 
+import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer,
   PieChart, Pie, Cell, LineChart, Line, Legend
 } from 'recharts';
 
-interface ChartsProps {
-  data: ChartData;
-}
+interface ChartsProps { data: ChartData; }
 
-const COLORS = ['#10b981', '#ef4444', '#f59e0b', '#3b82f6', '#8b5cf6'];
+const COLORS = ['#10b981', '#ef4444', '#f59e0b', '#3b82f6', '#8b5cf6', '#06b6d4'];
+
+const tooltipStyle = {
+  contentStyle: { backgroundColor: '#0d1424', borderColor: '#1a2540', color: '#f1f5f9', borderRadius: '8px', fontSize: '12px' },
+  cursor: { fill: 'rgba(59,130,246,0.05)' }
+};
+
+const axisStyle = { stroke: '#64748b', fontSize: 11 };
+
+const SectionHeader = ({ title }: { title: string }) => (
+  <h3 className="text-sm font-semibold text-textMain uppercase tracking-wider mb-4">{title}</h3>
+);
+
+const EmptyState = ({ message }: { message: string }) => (
+  <div className="h-full flex flex-col items-center justify-center gap-2 text-textMuted">
+    <p className="text-sm">{message}</p>
+  </div>
+);
 
 export const Charts: React.FC<ChartsProps> = ({ data }) => {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-      
-      {/* Activity Timeline */}
-      <div className="bg-surface border border-border rounded-xl p-5 shadow-sm lg:col-span-2">
-        <h3 className="text-lg font-semibold text-textMain mb-4">Activity Timeline</h3>
-        <div className="h-[300px] w-full">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
+
+      {/* Activity Timeline — spans 2 cols */}
+      <div className="bg-surface border border-border rounded-xl p-5 lg:col-span-2 hover:border-borderHover transition-colors">
+        <SectionHeader title="Activity Timeline" />
+        <div className="h-[260px]">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={data.timeline} margin={{ top: 5, right: 20, left: -20, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
-              <XAxis dataKey="time" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-              <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-              <RechartsTooltip 
-                contentStyle={{ backgroundColor: '#121826', borderColor: '#1e293b', color: '#f8fafc' }}
-                itemStyle={{ color: '#3b82f6' }}
+            <LineChart data={data.timeline} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#1a2540" vertical={false} />
+              <XAxis dataKey="time" {...axisStyle} tickLine={false} axisLine={false} />
+              <YAxis {...axisStyle} tickLine={false} axisLine={false} allowDecimals={false} />
+              <RechartsTooltip {...tooltipStyle} />
+              <Line
+                type="monotone"
+                dataKey="events"
+                stroke="#3b82f6"
+                strokeWidth={2.5}
+                dot={false}
+                activeDot={{ r: 5, fill: '#3b82f6', strokeWidth: 0 }}
               />
-              <Line type="monotone" dataKey="events" stroke="#3b82f6" strokeWidth={3} dot={false} activeDot={{ r: 6 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>
       </div>
 
       {/* Event Distribution */}
-      <div className="bg-surface border border-border rounded-xl p-5 shadow-sm">
-        <h3 className="text-lg font-semibold text-textMain mb-4">Event Distribution</h3>
-        <div className="h-[300px] w-full flex justify-center items-center">
+      <div className="bg-surface border border-border rounded-xl p-5 hover:border-borderHover transition-colors">
+        <SectionHeader title="Event Distribution" />
+        <div className="h-[260px] flex items-center justify-center">
           {data.eventDistribution.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
                   data={data.eventDistribution}
                   cx="50%"
-                  cy="50%"
-                  innerRadius={60}
-                  outerRadius={100}
-                  paddingAngle={5}
+                  cy="45%"
+                  innerRadius={55}
+                  outerRadius={90}
+                  paddingAngle={4}
                   dataKey="value"
                   stroke="none"
                 >
-                  {data.eventDistribution.map((entry, index) => (
+                  {data.eventDistribution.map((_, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
                 </Pie>
-                <RechartsTooltip 
-                  contentStyle={{ backgroundColor: '#121826', borderColor: '#1e293b', color: '#f8fafc', borderRadius: '8px' }}
+                <RechartsTooltip contentStyle={tooltipStyle.contentStyle} />
+                <Legend
+                  verticalAlign="bottom"
+                  iconType="circle"
+                  iconSize={8}
+                  formatter={(value) => <span style={{ color: '#64748b', fontSize: 11 }}>{value}</span>}
                 />
-                <Legend verticalAlign="bottom" height={36} iconType="circle" />
               </PieChart>
             </ResponsiveContainer>
           ) : (
-            <p className="text-textMuted">No data available</p>
+            <EmptyState message="No event data" />
           )}
         </div>
       </div>
 
-      {/* Failed Logins by IP */}
-      <div className="bg-surface border border-border rounded-xl p-5 shadow-sm lg:col-span-3">
-        <h3 className="text-lg font-semibold text-textMain mb-4">Top Failed Login Sources</h3>
-        <div className="h-[300px] w-full">
+      {/* Failed Logins by IP — full width */}
+      <div className="bg-surface border border-border rounded-xl p-5 lg:col-span-3 hover:border-borderHover transition-colors">
+        <SectionHeader title="Top Failed Login Sources" />
+        <div className="h-[220px]">
           {data.failedIps.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data.failedIps} margin={{ top: 5, right: 20, left: -20, bottom: 5 }} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" horizontal={true} vertical={false} />
-                <XAxis type="number" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-                <YAxis dataKey="ip" type="category" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} width={120} />
-                <RechartsTooltip 
-                  cursor={{ fill: '#1c2438' }}
-                  contentStyle={{ backgroundColor: '#121826', borderColor: '#1e293b', color: '#f8fafc' }}
+              <BarChart data={data.failedIps} layout="vertical" margin={{ top: 0, right: 20, left: 0, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#1a2540" horizontal={false} />
+                <XAxis type="number" {...axisStyle} tickLine={false} axisLine={false} allowDecimals={false} />
+                <YAxis
+                  dataKey="ip"
+                  type="category"
+                  {...axisStyle}
+                  tickLine={false}
+                  axisLine={false}
+                  width={120}
+                  tick={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, fill: '#64748b' }}
                 />
-                <Bar dataKey="attempts" fill="#ef4444" radius={[0, 4, 4, 0]} barSize={24} />
+                <RechartsTooltip {...tooltipStyle} />
+                <Bar dataKey="attempts" fill="#ef4444" radius={[0, 4, 4, 0]} barSize={18} />
               </BarChart>
             </ResponsiveContainer>
           ) : (
-            <div className="h-full flex items-center justify-center">
-              <p className="text-textMuted">No failed login attempts detected.</p>
-            </div>
+            <EmptyState message="No failed login attempts detected — good news!" />
           )}
         </div>
       </div>

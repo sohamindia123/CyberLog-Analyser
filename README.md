@@ -1,115 +1,160 @@
 # CyberLog Analyzer
 
-A professional, full-stack cybersecurity dashboard for analyzing server and system logs. The application provides a modern Security Operations Center (SOC) style interface to visualize log activity, detect suspicious behavior, and generate actionable security insights. 
+<div align="center">
 
-**Powered by the Groq API**, this tool utilizes LLaMA-3 to generate human-readable, intelligent threat assessments dynamically based on your parsed log metrics.
+![CyberLog Analyzer Banner](https://img.shields.io/badge/CyberLog-Analyzer-3b82f6?style=for-the-badge&logo=shield&logoColor=white)
 
-## Features
+**An AI-powered Security Operations Center (SOC) dashboard for analyzing server and system logs.**
 
-- **AI-Powered Threat Assessment**: Integrates with Groq API to provide deep, contextual explanations of detected risks and immediate remediation recommendations.
-- **Automated Threat Detection Engine**: Identifies brute-force attacks and suspicious error patterns based on customizable rules.
-- **Interactive SOC Dashboard**: A sleek, dark-themed, responsive interface built with React, Tailwind CSS, and shadcn/ui.
-- **Log Parsing & Analytics**: Uses Python Pandas to parse standard log formats and extract actionable intelligence.
-- **Rich Visualizations**: Recharts integration for Activity Timelines, Event Distribution, and Top Attack Sources.
-- **Comprehensive Log Viewer**: Searchable, sortable, and paginated log table with CSV export functionality.
-- **Built-in Examples**: Pre-loaded normal, mixed, and brute-force attack logs for immediate testing.
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Groq](https://img.shields.io/badge/Powered_by-Groq_AI-F55036?style=flat-square)](https://groq.com)
+[![CI](https://github.com/sohamindia123/CyberLog-Analyser/actions/workflows/ci.yml/badge.svg)](https://github.com/sohamindia123/CyberLog-Analyser/actions)
 
-## Tech Stack
+[**Live Demo**](https://cyberlog-analyser.vercel.app) · [**Report a Bug**](https://github.com/sohamindia123/CyberLog-Analyser/issues) · [**Request Feature**](https://github.com/sohamindia123/CyberLog-Analyser/issues)
 
-**Frontend**:
-- React 19 (Vite)
-- TypeScript
-- Tailwind CSS v3
-- Recharts (Data Visualization)
-- Lucide React (Icons)
-- Axios
+</div>
 
-**Backend**:
-- Python 3
-- Flask & Flask-CORS
-- Pandas (Data Processing)
-- Groq SDK
+---
 
-## Project Architecture
+## 📸 Overview
 
-```text
+CyberLog Analyzer provides a professional, dark-themed SOC interface to:
+- Parse `.log` and `.txt` server log files instantly
+- Detect **brute-force attacks** and suspicious login patterns using a rule-based engine
+- Generate **AI-powered threat assessments** using the Groq API (LLaMA-3.3-70b)
+- Visualize event distribution, activity timelines, and top attack sources with interactive Recharts
+- Export findings to CSV for reporting
+
+---
+
+## ✨ Features
+
+| Feature | Description |
+|---|---|
+| 🤖 **Groq AI Assessment** | Sends parsed metrics to LLaMA-3.3-70b for a contextual risk summary |
+| 🛡️ **Threat Detection Engine** | Rule-based detection for brute-force and high error rates |
+| 📊 **Interactive Charts** | Activity Timeline, Event Distribution Pie, Top Attack Sources |
+| 🔍 **Smart Log Table** | Searchable, paginated, color-coded event log viewer |
+| 📁 **File Upload** | Drag-and-drop with progress indicator |
+| ⚡ **Quick Samples** | 3 built-in datasets (Normal, Mixed, Brute Force) for instant demos |
+| 📤 **CSV Export** | One-click export of parsed log data |
+| 🔑 **Key Management** | API key stored in browser `localStorage`, never on server |
+
+---
+
+## 🏗️ Architecture
+
+```
 CyberLog Analyser/
+├── .github/
+│   └── workflows/ci.yml      # GitHub Actions CI (lint + type-check)
 ├── backend/
-│   ├── app.py                 # Main Flask server and API endpoints
-│   ├── log_parser.py          # Regex-based log parsing logic
-│   ├── threat_engine.py       # Rule-based detection & Groq API integration
-│   ├── requirements.txt       # Python dependencies
-│   └── samples/               # Built-in sample logs for testing
+│   ├── app.py                # Flask API server
+│   ├── log_parser.py         # Regex-based log parsing
+│   ├── threat_engine.py      # Detection rules + Groq integration
+│   ├── requirements.txt      # Python dependencies
+│   └── samples/              # Built-in sample .log files
 ├── frontend/
-│   ├── src/
-│   │   ├── components/        # UI components (ApiKeyModal, Charts, LogTable)
-│   │   ├── services/          # Axios API integration
-│   │   ├── types/             # TypeScript interfaces
-│   │   ├── App.tsx            # Main application layout
-│   │   └── index.css          # Tailwind and global styles
-│   ├── tailwind.config.js     # Tailwind theme configuration
-│   └── vite.config.ts         # Vite configuration
-└── README.md                  # Project documentation
+│   └── src/
+│       ├── components/       # React components
+│       ├── services/api.ts   # Axios API client
+│       ├── types/index.ts    # TypeScript interfaces
+│       └── App.tsx           # Main layout + routing logic
+├── .gitignore
+├── CONTRIBUTING.md
+├── LICENSE
+└── README.md
 ```
 
-## Setup Instructions
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Python 3.11+
+- Node.js 20+
+- A free [Groq API Key](https://console.groq.com/keys) *(optional — app works in Basic Mode without one)*
 
 ### 1. Backend Setup
 
-1. Open a terminal and navigate to the `backend` directory:
-   ```bash
-   cd backend
-   ```
-2. Create and activate a virtual environment:
-   ```bash
-   python -m venv venv
-   # On Windows (Git Bash):
-   source venv/Scripts/activate
-   # On Mac/Linux:
-   source venv/bin/activate
-   ```
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Start the Flask server:
-   ```bash
-   python app.py
-   ```
-   The backend will run on `http://localhost:5000`.
+```bash
+cd backend
+
+# Create and activate virtual environment
+python -m venv venv
+
+# Windows (Git Bash / PowerShell)
+source venv/Scripts/activate   # Git Bash
+.\venv\Scripts\Activate.ps1    # PowerShell
+
+# macOS / Linux
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Start the server
+python app.py
+```
+
+The Flask API will run on → `http://localhost:5000`
 
 ### 2. Frontend Setup
 
-1. Open a new terminal and navigate to the `frontend` directory:
-   ```bash
-   cd frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the Vite development server:
-   ```bash
-   npm run dev
-   ```
-4. Open the local URL (typically `http://localhost:5173`) in your browser.
+```bash
+cd frontend
 
-## Usage & API Key
+npm install
+npm run dev
+```
 
-1. Upon first opening the application, you will be prompted to enter a **Groq API Key**. You can get a free API key from [console.groq.com](https://console.groq.com).
-2. The key is stored securely in your browser's local storage and is never saved on the backend server.
-3. Click "Normal Activity" or "Brute Force Attack" to load built-in sample data.
-4. The system will parse the log, run its internal detection engine, and then query the Groq API to generate a final Security Assessment.
-5. Review the **Security Assessment** panel for the risk classification.
-6. Use the "Export to CSV" button on the Event Logs table to save the parsed tabular data.
+Open → `http://localhost:5173` in your browser.
 
-## Log Format Support
+### 3. Configure Groq API Key
 
-The default parser expects a generic format:
-`[Timestamp] [Severity] [Module] Message`
-e.g., `[2026-06-17 02:15:01] [WARNING] [Auth] Failed login attempt for user root from 203.0.113.45`
+On first launch, a modal will prompt you for a Groq API key.
+- Get a **free key** at [console.groq.com](https://console.groq.com/keys)
+- The key is stored in your **browser's `localStorage`** only
+- Click **"Continue without AI"** to use Basic Mode (rule-based analysis only)
 
-The system attempts to parse additional information (like IP addresses and usernames) directly from standard standard login messages.
+---
 
-## License
-MIT License
+## 🛠️ Tech Stack
+
+**Frontend**  
+React 19 • TypeScript • Vite • Tailwind CSS v3 • Recharts • Lucide Icons • Axios
+
+**Backend**  
+Python 3 • Flask • Pandas • Groq SDK • Flask-CORS
+
+---
+
+## 🔒 Security
+
+- Your Groq API key is **never sent to or stored on the backend server**. It is passed as a custom HTTP header and used only to make the Groq request.
+- The Flask server is intended for **local/development use only**. For production, use Gunicorn + Nginx.
+- This tool is intended for **defensive security research and log analysis** only.
+
+See [SECURITY.md](SECURITY.md) for the vulnerability reporting policy.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request.
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
+
+---
+
+<div align="center">
+  Made with ❤️ for the security community
+</div>

@@ -1,117 +1,138 @@
 import React, { useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { UploadCloud, File, AlertCircle, Loader2 } from 'lucide-react';
+import { UploadCloud, FileText, AlertCircle, Loader2, Zap } from 'lucide-react';
+import { cn } from '../lib/utils';
 
 interface FileUploadProps {
   onFileUpload: (file: File) => Promise<void>;
   onLoadSample: (type: 'normal_activity' | 'brute_force' | 'mixed_activity') => Promise<void>;
 }
 
+const samples = [
+  {
+    type: 'normal_activity' as const,
+    label: 'Normal Activity',
+    description: 'Standard logins & system events',
+    dot: 'bg-success',
+    hover: 'hover:border-success/40',
+  },
+  {
+    type: 'mixed_activity' as const,
+    label: 'Mixed Activity',
+    description: 'Normal + suspicious events',
+    dot: 'bg-warning',
+    hover: 'hover:border-warning/40',
+  },
+  {
+    type: 'brute_force' as const,
+    label: 'Brute Force Attack',
+    description: 'Credential stuffing simulation',
+    dot: 'bg-danger',
+    hover: 'hover:border-danger/40',
+  },
+];
+
 export const FileUpload: React.FC<FileUploadProps> = ({ onFileUpload, onLoadSample }) => {
-  const [isUploading, setIsUploading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [activeLabel, setActiveLabel] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const onDrop = useCallback(async (acceptedFiles: File[]) => {
-    if (acceptedFiles.length === 0) return;
-    
+  const onDrop = useCallback(async (accepted: File[]) => {
+    if (!accepted.length) return;
     setError(null);
-    setIsUploading(true);
-    try {
-      await onFileUpload(acceptedFiles[0]);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to upload file');
-    } finally {
-      setIsUploading(false);
-    }
+    setIsLoading(true);
+    setActiveLabel('Uploading…');
+    try { await onFileUpload(accepted[0]); }
+    catch (e) { setError(e instanceof Error ? e.message : 'Upload failed.'); }
+    finally { setIsLoading(false); setActiveLabel(null); }
   }, [onFileUpload]);
 
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({ 
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
-    accept: {
-      'text/plain': ['.txt', '.log'],
-    },
-    maxFiles: 1
+    accept: { 'text/plain': ['.txt', '.log'] },
+    maxFiles: 1,
+    disabled: isLoading,
   });
 
-  const handleSampleLoad = async (type: 'normal_activity' | 'brute_force' | 'mixed_activity') => {
+  const handleSample = async (type: typeof samples[0]['type'], label: string) => {
     setError(null);
-    setIsUploading(true);
-    try {
-      await onLoadSample(type);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load sample');
-    } finally {
-      setIsUploading(false);
-    }
+    setIsLoading(true);
+    setActiveLabel(label);
+    try { await onLoadSample(type); }
+    catch (e) { setError(e instanceof Error ? e.message : 'Failed to load sample.'); }
+    finally { setIsLoading(false); setActiveLabel(null); }
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto">
-      <div 
-        {...getRootProps()} 
-        className={`border-2 border-dashed rounded-xl p-10 text-center cursor-pointer transition-all duration-200 ${
-          isDragActive ? 'border-primary bg-primary/5' : 'border-border bg-surface hover:border-primary/50 hover:bg-surfaceHover'
-        }`}
+    <div className="w-full">
+      {/* Dropzone */}
+      <div
+        {...getRootProps()}
+        className={cn(
+          'border-2 border-dashed rounded-xl p-10 text-center cursor-pointer transition-all duration-200 group',
+          isDragActive
+            ? 'border-primary bg-primary/5 scale-[1.01]'
+            : isLoading
+            ? 'border-border bg-surface cursor-wait'
+            : 'border-border bg-surface hover:border-primary/40 hover:bg-surfaceHover'
+        )}
       >
         <input {...getInputProps()} />
-        <div className="flex flex-col items-center justify-center gap-4">
-          <div className="p-4 bg-background rounded-full">
-            {isUploading ? (
-              <Loader2 className="h-8 w-8 text-primary animate-spin" />
-            ) : (
-              <UploadCloud className={`h-8 w-8 ${isDragActive ? 'text-primary' : 'text-textMuted'}`} />
-            )}
+        <div className="flex flex-col items-center gap-3">
+          <div className={cn("p-4 rounded-full border border-border transition-colors", isDragActive ? "border-primary/40 bg-primary/10" : "bg-background group-hover:border-primary/30")}>
+            {isLoading
+              ? <Loader2 className="h-7 w-7 text-primary animate-spin" />
+              : <UploadCloud className={cn("h-7 w-7 transition-colors", isDragActive ? "text-primary" : "text-textMuted group-hover:text-primary/80")} />
+            }
           </div>
           <div>
-            <p className="text-lg font-medium text-textMain mb-1">
-              {isDragActive ? 'Drop your log file here' : 'Click or drag to upload a log file'}
+            <p className="font-semibold text-textMain mb-0.5">
+              {isLoading
+                ? <span className="text-primary font-mono text-sm">{activeLabel}</span>
+                : isDragActive
+                ? 'Drop it here!'
+                : 'Drop log file or click to upload'
+              }
             </p>
-            <p className="text-sm text-textMuted">
-              Supported formats: .log, .txt (Max 50MB)
-            </p>
+            <p className="text-xs text-textMuted">.log, .txt files supported</p>
           </div>
         </div>
       </div>
 
       {error && (
-        <div className="mt-4 p-3 bg-danger/10 border border-danger/20 rounded-lg flex items-center gap-2 text-danger text-sm">
-          <AlertCircle className="h-4 w-4" />
-          <p>{error}</p>
+        <div className="mt-3 p-3 bg-danger/5 border border-danger/20 rounded-lg flex items-center gap-2 text-danger text-xs">
+          <AlertCircle className="h-4 w-4 flex-shrink-0" />
+          {error}
         </div>
       )}
 
-      <div className="mt-8">
-        <div className="flex items-center gap-4 mb-4">
-          <div className="h-px bg-border flex-1"></div>
-          <span className="text-xs text-textMuted uppercase font-semibold tracking-wider">Or Load Sample Data</span>
-          <div className="h-px bg-border flex-1"></div>
+      {/* Sample buttons */}
+      <div className="mt-6">
+        <div className="flex items-center gap-3 mb-3">
+          <div className="h-px bg-border flex-1" />
+          <span className="text-[10px] text-textMuted uppercase tracking-widest font-semibold flex items-center gap-1">
+            <Zap className="h-3 w-3" /> Quick Load Samples
+          </span>
+          <div className="h-px bg-border flex-1" />
         </div>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <button 
-            onClick={() => handleSampleLoad('normal_activity')}
-            disabled={isUploading}
-            className="flex items-center justify-center gap-2 px-4 py-3 bg-surface border border-border rounded-lg hover:bg-surfaceHover hover:border-success/50 transition-colors disabled:opacity-50 text-sm font-medium text-textMain group"
-          >
-            <File className="h-4 w-4 text-success group-hover:text-success/80" />
-            Normal Activity
-          </button>
-          <button 
-            onClick={() => handleSampleLoad('mixed_activity')}
-            disabled={isUploading}
-            className="flex items-center justify-center gap-2 px-4 py-3 bg-surface border border-border rounded-lg hover:bg-surfaceHover hover:border-warning/50 transition-colors disabled:opacity-50 text-sm font-medium text-textMain group"
-          >
-            <File className="h-4 w-4 text-warning group-hover:text-warning/80" />
-            Mixed Activity
-          </button>
-          <button 
-            onClick={() => handleSampleLoad('brute_force')}
-            disabled={isUploading}
-            className="flex items-center justify-center gap-2 px-4 py-3 bg-surface border border-border rounded-lg hover:bg-surfaceHover hover:border-danger/50 transition-colors disabled:opacity-50 text-sm font-medium text-textMain group"
-          >
-            <File className="h-4 w-4 text-danger group-hover:text-danger/80" />
-            Brute Force Attack
-          </button>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {samples.map(s => (
+            <button
+              key={s.type}
+              onClick={() => handleSample(s.type, s.label)}
+              disabled={isLoading}
+              className={cn(
+                'flex items-start gap-3 px-4 py-3 bg-surface border border-border rounded-xl text-left transition-all duration-150 disabled:opacity-50 group',
+                s.hover
+              )}
+            >
+              <span className={cn("h-2 w-2 rounded-full mt-1.5 flex-shrink-0", s.dot)} />
+              <div>
+                <p className="text-sm font-medium text-textMain group-hover:text-white transition-colors">{s.label}</p>
+                <p className="text-[11px] text-textMuted mt-0.5">{s.description}</p>
+              </div>
+            </button>
+          ))}
         </div>
       </div>
     </div>

@@ -49,8 +49,11 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ onKeySaved, isOpen, on
           </p>
           
           <div className="mb-5">
-            <label htmlFor="apiKey" className="block text-sm font-medium text-textMain mb-1.5">
-              Groq API Key
+            <label htmlFor="apiKey" className="block text-sm font-medium text-textMain mb-1.5 flex justify-between items-center">
+              <span>Groq API Key</span>
+              <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:underline flex items-center gap-1">
+                Get free key here
+              </a>
             </label>
             <input
               id="apiKey"
@@ -59,17 +62,25 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ onKeySaved, isOpen, on
               onChange={(e) => setApiKey(e.target.value)}
               placeholder="gsk_..."
               className="w-full bg-background border border-border rounded-md px-3 py-2 text-textMain placeholder-textMuted focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-              required
             />
           </div>
           
-          <button
-            type="submit"
-            className="w-full bg-primary hover:bg-primaryHover text-white font-medium py-2 px-4 rounded-md flex items-center justify-center gap-2 transition-colors"
-          >
-            <ShieldCheck className="h-4 w-4" />
-            Save & Continue
-          </button>
+          <div className="flex flex-col gap-3">
+            <button
+              type="submit"
+              className="w-full bg-primary hover:bg-primaryHover text-white font-medium py-2 px-4 rounded-md flex items-center justify-center gap-2 transition-colors"
+            >
+              <ShieldCheck className="h-4 w-4" />
+              Save & Continue
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-full bg-surfaceHover hover:bg-border text-textMain font-medium py-2 px-4 rounded-md transition-colors text-sm"
+            >
+              Continue without AI (Basic Mode)
+            </button>
+          </div>
         </form>
       </div>
     </div>
