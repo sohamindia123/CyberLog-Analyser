@@ -181,15 +181,9 @@ function Dashboard() {
           /* ── Dashboard ── */
           <div className="animate-slide-up">
             <SummaryCards metrics={data.metrics} riskLevel={data.assessment.riskLevel} />
+            <SecurityPanel threats={data.threats} assessment={data.assessment} />
             <Charts data={data.charts} />
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-              <div className="lg:col-span-3">
-                <LogTable logs={data.logs} />
-              </div>
-              <div className="lg:col-span-1">
-                <SecurityPanel threats={data.threats} assessment={data.assessment} />
-              </div>
-            </div>
+            <LogTable logs={data.logs} />
           </div>
         )}
       </main>
