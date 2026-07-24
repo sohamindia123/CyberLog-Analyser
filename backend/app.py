@@ -2,6 +2,9 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 import os
 import io
+import traceback
+import pandas as pd
+from datetime import datetime
 
 from log_parser import parse_log_file
 from threat_engine import analyze_logs
@@ -26,6 +29,7 @@ def analyze():
             groq_api_key = request.headers.get('X-Groq-Api-Key')
             return process_log_content(content, groq_api_key)
         except Exception as e:
+            traceback.print_exc()
             return jsonify({'error': str(e)}), 500
 
 @app.route('/api/sample/<sample_name>', methods=['GET'])
@@ -43,6 +47,7 @@ def get_sample(sample_name):
         groq_api_key = request.headers.get('X-Groq-Api-Key')
         return process_log_content(content, groq_api_key)
     except Exception as e:
+        traceback.print_exc()
         return jsonify({'error': str(e)}), 500
 
 def process_log_content(content, groq_api_key=None):
@@ -55,37 +60,40 @@ def process_log_content(content, groq_api_key=None):
     # Convert dataframe data for charting (e.g. Activity Timeline)
     timeline_data = []
     if not df.empty and 'timestamp' in df.columns:
-        # Group by hour/minute depending on time span. For simplicity, group by minute
-        df['minute'] = df['timestamp'].dt.floor('min')
-        timeline = df.groupby('minute').size().reset_index(name='count')
-        timeline_data = [
-            {'time': row['minute'].strftime('%H:%M'), 'events': row['count']}
-            for _, row in timeline.iterrows()
-        ]
+        # Convert timestamp column safely to datetime
+        ts_series = pd.to_datetime(df['timestamp'], errors='coerce')
+        valid_ts_df = df[ts_series.notna()].copy()
+        if not valid_ts_df.empty:
+            valid_ts_df['minute'] = ts_series[ts_series.notna()].dt.floor('min')
+            timeline = valid_ts_df.groupby('minute').size().reset_index(name='count')
+            timeline_data = [
+                {'time': row['minute'].strftime('%H:%M'), 'events': int(row['count'])}
+                for _, row in timeline.iterrows() if pd.notna(row['minute'])
+            ]
         
     # Failed logins by IP for chart
     failed_ips_data = []
-    if not df.empty:
+    if not df.empty and 'event_type' in df.columns:
         failed_df = df[df['event_type'] == 'Failed Login']
         if not failed_df.empty:
             ip_counts = failed_df.groupby('ip').size().reset_index(name='count').sort_values('count', ascending=False).head(10)
             failed_ips_data = [
-                {'ip': row['ip'], 'attempts': row['count']}
+                {'ip': str(row['ip']), 'attempts': int(row['count'])}
                 for _, row in ip_counts.iterrows() if row['ip'] != 'N/A'
             ]
             
     # Event Distribution
     event_distribution = []
-    if not df.empty:
+    if not df.empty and 'status' in df.columns:
         status_counts = df['status'].value_counts().reset_index()
         event_distribution = [
-            {'name': row['status'], 'value': row['count']}
+            {'name': str(row['status']), 'value': int(row['count'])}
             for _, row in status_counts.iterrows()
         ]
 
     # Convert timestamps to strings in raw_logs
     for log in raw_logs:
-        if isinstance(log['timestamp'], pd.Timestamp) or hasattr(log['timestamp'], 'strftime'):
+        if isinstance(log.get('timestamp'), (pd.Timestamp, datetime)) or hasattr(log.get('timestamp'), 'strftime'):
             log['timestamp'] = log['timestamp'].strftime('%Y-%m-%d %H:%M:%S')
 
     return jsonify({
@@ -102,3 +110,4 @@ def process_log_content(content, groq_api_key=None):
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000)
+
