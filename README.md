@@ -14,7 +14,7 @@
 [![Groq](https://img.shields.io/badge/Powered_by-Groq_AI-F55036?style=flat-square)](https://groq.com)
 [![CI](https://github.com/sohamindia123/CyberLog-Analyser/actions/workflows/ci.yml/badge.svg)](https://github.com/sohamindia123/CyberLog-Analyser/actions)
 
-[**Live Demo**](https://cyberlog-analyser.vercel.app) · [**Report a Bug**](https://github.com/sohamindia123/CyberLog-Analyser/issues) · [**Request Feature**](https://github.com/sohamindia123/CyberLog-Analyser/issues)
+[**Repository**](https://github.com/sohamindia123/CyberLog-Analyser) · [**Report a Bug**](https://github.com/sohamindia123/CyberLog-Analyser/issues) · [**Request Feature**](https://github.com/sohamindia123/CyberLog-Analyser/issues)
 
 </div>
 
@@ -31,6 +31,19 @@ CyberLog Analyzer provides a professional, dark-themed SOC interface to:
 
 ---
 
+## 🖼️ Product Screenshots
+
+### 1. AI Security Intelligence Briefing & Threat Vectors
+![AI Security Intelligence Briefing](docs/images/demo-2.png)
+
+### 2. Interactive Charts & Paginated Event Log Table
+![Interactive Charts and Log Table](docs/images/demo-3.png)
+
+### 3. Log Upload Landing & Groq API Modal
+![Landing and Groq API Modal](docs/images/demo-1.png)
+
+---
+
 ## ✨ Features
 
 | Feature | Description |
@@ -40,7 +53,7 @@ CyberLog Analyzer provides a professional, dark-themed SOC interface to:
 | 📊 **Interactive Charts** | Activity Timeline, Event Distribution Pie, Top Attack Sources |
 | 🔍 **Smart Log Table** | Searchable, paginated, color-coded event log viewer |
 | 📁 **File Upload** | Drag-and-drop with progress indicator |
-| ⚡ **Quick Samples** | 3 built-in datasets (Normal, Mixed, Brute Force) for instant demos |
+| ⚡ **Quick Samples** | 4 built-in datasets (Normal, Mixed, Brute Force, Enterprise Large) |
 | 📤 **CSV Export** | One-click export of parsed log data |
 | 🔑 **Key Management** | API key stored in browser `localStorage`, never on server |
 
@@ -52,6 +65,8 @@ CyberLog Analyzer provides a professional, dark-themed SOC interface to:
 CyberLog Analyser/
 ├── .github/
 │   └── workflows/ci.yml      # GitHub Actions CI (lint + type-check)
+├── docs/
+│   └── images/               # Product screenshot assets
 ├── backend/
 │   ├── app.py                # Flask API server
 │   ├── log_parser.py         # Regex-based log parsing
@@ -117,7 +132,7 @@ Open → `http://localhost:5173` in your browser.
 ### 3. Configure Groq API Key
 
 On first launch, a modal will prompt you for a Groq API key.
-- Get a **free key** at [console.groq.com](https://console.groq.com/keys)
+- Get a **free key** at [consolegroq.com](https://console.groq.com/keys)
 - The key is stored in your **browser's `localStorage`** only
 - Click **"Continue without AI"** to use Basic Mode (rule-based analysis only)
 
@@ -156,5 +171,6 @@ Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
 ---
 
 <div align="center">
+  ⭐ <b>Repository:</b> <a href="https://github.com/sohamindia123/CyberLog-Analyser">github.com/sohamindia123/CyberLog-Analyser</a><br/>
   Made with ❤️ for the security community
 </div>
