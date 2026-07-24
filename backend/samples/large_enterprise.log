@@ -1,0 +1,51 @@
+[2026-06-17 08:00:01] [INFO] [System] Service 'sshd' initialized on port 22
+[2026-06-17 08:00:15] [INFO] [System] Service 'nginx' started successfully
+[2026-06-17 08:02:10] [INFO] [Auth] User jdoe successfully logged in from 192.168.1.105
+[2026-06-17 08:05:22] [INFO] [App] Database connection pool initialized (min=5, max=20)
+[2026-06-17 08:10:45] [INFO] [Auth] User admin successfully logged in from 10.0.0.5
+[2026-06-17 08:12:00] [INFO] [System] Firewall configuration loaded successfully
+[2026-06-17 08:15:30] [INFO] [Auth] User ssmith successfully logged in from 192.168.1.112
+[2026-06-17 08:20:12] [WARNING] [Auth] Failed login attempt for user root from 185.220.101.5
+[2026-06-17 08:20:14] [WARNING] [Auth] Failed login attempt for user admin from 185.220.101.5
+[2026-06-17 08:20:17] [WARNING] [Auth] Failed login attempt for user test from 185.220.101.5
+[2026-06-17 08:20:20] [WARNING] [Auth] Failed login attempt for user user from 185.220.101.5
+[2026-06-17 08:20:23] [WARNING] [Auth] Failed login attempt for user oracle from 185.220.101.5
+[2026-06-17 08:20:26] [WARNING] [Auth] Failed login attempt for user postgres from 185.220.101.5
+[2026-06-17 08:20:29] [WARNING] [Auth] Failed login attempt for user ubuntu from 185.220.101.5
+[2026-06-17 08:20:32] [WARNING] [Auth] Failed login attempt for user deploy from 185.220.101.5
+[2026-06-17 08:20:35] [WARNING] [Auth] Failed login attempt for user guest from 185.220.101.5
+[2026-06-17 08:20:38] [WARNING] [Auth] Failed login attempt for user sysadmin from 185.220.101.5
+[2026-06-17 08:20:41] [ERROR] [Auth] Account lockout triggered for IP 185.220.101.5
+[2026-06-17 08:25:00] [INFO] [App] Scheduled cron job 'billing_sync' completed
+[2026-06-17 08:30:15] [INFO] [Auth] User mjohnson successfully logged in from 192.168.1.120
+[2026-06-17 08:35:40] [WARNING] [System] High memory utilization: 84% on app-node-01
+[2026-06-17 08:40:02] [INFO] [Auth] User jdoe successfully logged out
+[2026-06-17 08:45:10] [INFO] [App] API rate limit reset for client 192.168.1.105
+[2026-06-17 08:50:22] [WARNING] [Auth] Failed login attempt for user kwilson from 192.168.1.130
+[2026-06-17 08:50:30] [INFO] [Auth] User kwilson successfully logged in from 192.168.1.130
+[2026-06-17 08:55:00] [ERROR] [App] Database connection timeout to 10.0.0.10:5432
+[2026-06-17 09:00:15] [INFO] [System] Log rotation completed for /var/log/nginx/access.log
+[2026-06-17 09:05:20] [INFO] [Auth] User admin successfully logged out
+[2026-06-17 09:10:05] [WARNING] [System] Disk usage warning: 88% on /mnt/storage
+[2026-06-17 09:15:12] [INFO] [Auth] User ssmith successfully logged out
+[2026-06-17 09:20:00] [ERROR] [System] High CPU usage detected: 96% on core 3
+[2026-06-17 09:25:44] [INFO] [Auth] User devops successfully logged in from 10.0.0.15
+[2026-06-17 09:30:00] [INFO] [App] Cache invalidated for key 'user_sessions_v2'
+[2026-06-17 09:35:10] [WARNING] [Auth] Failed login attempt for user root from 45.142.120.10
+[2026-06-17 09:35:14] [WARNING] [Auth] Failed login attempt for user admin from 45.142.120.10
+[2026-06-17 09:35:18] [WARNING] [Auth] Failed login attempt for user administrator from 45.142.120.10
+[2026-06-17 09:35:22] [WARNING] [Auth] Failed login attempt for user support from 45.142.120.10
+[2026-06-17 09:35:26] [WARNING] [Auth] Failed login attempt for user ftp from 45.142.120.10
+[2026-06-17 09:35:30] [WARNING] [Auth] Failed login attempt for user webmaster from 45.142.120.10
+[2026-06-17 09:35:34] [WARNING] [Auth] Failed login attempt for user testuser from 45.142.120.10
+[2026-06-17 09:40:00] [INFO] [System] Automatic security update installed: libssl1.1
+[2026-06-17 09:45:15] [INFO] [Auth] User mjohnson successfully logged out
+[2026-06-17 09:50:20] [INFO] [Auth] User jdoe successfully logged in from 192.168.1.105
+[2026-06-17 09:55:00] [ERROR] [App] Failed to resolve hostname 'redis.internal.cluster'
+[2026-06-17 10:00:05] [INFO] [Auth] User devops successfully logged out
+[2026-06-17 10:05:12] [INFO] [App] Backup snapshot created: snap-04f812ab98
+[2026-06-17 10:10:30] [WARNING] [System] SSL certificate expiration in 14 days for *.domain.com
+[2026-06-17 10:15:00] [INFO] [Auth] User kwilson successfully logged out
+[2026-06-17 10:20:45] [INFO] [Auth] User admin successfully logged in from 10.0.0.5
+[2026-06-17 10:25:00] [INFO] [System] Health check status: OK (200 OK across 8 endpoints)
+[2026-06-17 10:30:15] [INFO] [Auth] User jdoe successfully logged out

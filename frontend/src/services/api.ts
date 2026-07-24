@@ -22,7 +22,7 @@ export const uploadLogFile = async (file: File): Promise<AnalysisResponse> => {
   return response.data;
 };
 
-export const loadSampleLog = async (sampleType: 'normal_activity' | 'brute_force' | 'mixed_activity'): Promise<AnalysisResponse> => {
+export const loadSampleLog = async (sampleType: 'normal_activity' | 'brute_force' | 'mixed_activity' | 'large_enterprise'): Promise<AnalysisResponse> => {
   const response = await axios.get<AnalysisResponse>(`${API_BASE_URL}/sample/${sampleType}`, {
     headers: getHeaders()
   });

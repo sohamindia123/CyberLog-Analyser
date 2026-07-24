@@ -5,7 +5,7 @@ import { cn } from '../lib/utils';
 
 interface FileUploadProps {
   onFileUpload: (file: File) => Promise<void>;
-  onLoadSample: (type: 'normal_activity' | 'brute_force' | 'mixed_activity') => Promise<void>;
+  onLoadSample: (type: 'normal_activity' | 'brute_force' | 'mixed_activity' | 'large_enterprise') => Promise<void>;
 }
 
 const samples = [
@@ -29,6 +29,13 @@ const samples = [
     description: 'Credential stuffing simulation',
     dot: 'bg-danger',
     hover: 'hover:border-danger/40',
+  },
+  {
+    type: 'large_enterprise' as const,
+    label: 'Enterprise Log (Large)',
+    description: '55+ events across multi-node infrastructure',
+    dot: 'bg-primary',
+    hover: 'hover:border-primary/40',
   },
 ];
 
@@ -115,7 +122,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onFileUpload, onLoadSamp
           </span>
           <div className="h-px bg-border flex-1" />
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {samples.map(s => (
             <button
               key={s.type}

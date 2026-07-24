@@ -75,7 +75,7 @@ function Dashboard() {
     }
   };
 
-  const handleLoadSample = async (type: 'normal_activity' | 'brute_force' | 'mixed_activity') => {
+  const handleLoadSample = async (type: 'normal_activity' | 'brute_force' | 'mixed_activity' | 'large_enterprise') => {
     setIsLoading(true);
     try {
       const result = await loadSampleLog(type);
