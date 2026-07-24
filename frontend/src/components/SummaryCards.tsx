@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, ShieldAlert, ShieldCheck, Activity, Users, AlertTriangle, Zap } from 'lucide-react';
+import { Shield, ShieldAlert, ShieldCheck, Activity, Users, AlertTriangle } from 'lucide-react';
 import type { Metrics } from '../types';
 import { cn } from '../lib/utils';
 

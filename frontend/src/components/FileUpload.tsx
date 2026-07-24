@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { UploadCloud, FileText, AlertCircle, Loader2, Zap } from 'lucide-react';
+import { UploadCloud, AlertCircle, Loader2, Zap } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 interface FileUploadProps {
